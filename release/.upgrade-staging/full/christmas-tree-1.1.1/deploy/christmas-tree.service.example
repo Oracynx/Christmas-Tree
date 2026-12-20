@@ -1,0 +1,57 @@
+# Christmas Tree — systemd 单元示例（裸机，非 Docker）
+#
+# 说明：正常一键安装时无需手动使用本文件——`sudo ./install.sh` 会按实际安装目录、
+#       Node 绝对路径、专用用户自动生成 /etc/systemd/system/christmas-tree.service。
+#       本文件供手工部署 / 自定义路径时参考；若你手动改过单元，重跑 install.sh 会覆盖它。
+#
+# 手工使用步骤：
+#   1) 将发布包解压/安装到 /opt/christmas-tree（或修改下方路径），Node 24 安装在 /usr/local/bin/node
+#      （用 `command -v node` 核对；nvm 用户目录下的 Node 在 systemd 下不可靠，建议安装系统级 Node）；
+#   2) 创建专用用户：
+#        sudo useradd --system --no-create-home --user-group --home-dir /opt/christmas-tree \
+#             --shell /usr/sbin/nologin christmas-tree
+#   3) 目录与权限（应用文件 root 所有；data/.env 归服务用户）：
+#        sudo chown -R root:root /opt/christmas-tree
+#        sudo chmod -R u+rwX,go+rX /opt/christmas-tree
+#        sudo chown -R christmas-tree:christmas-tree /opt/christmas-tree/data /opt/christmas-tree/.env
+#        sudo chmod 700 /opt/christmas-tree/data && sudo chmod 600 /opt/christmas-tree/.env
+#   4) 复制本文件到 /etc/systemd/system/christmas-tree.service 并按实际路径调整；
+#   5) sudo systemctl daemon-reload && sudo systemctl enable --now christmas-tree
+#   6) 查看状态/日志：sudo systemctl status christmas-tree；sudo journalctl -u christmas-tree -f
+#
+# 注意：.env 位于 /opt/christmas-tree/.env（权限 600，属主 christmas-tree）；数据位于
+#       /opt/christmas-tree/data。若由本机 Nginx/Caddy 反代，.env 设 HOST=127.0.0.1、
+#       TRUST_PROXY=1、COOKIE_SECURE=true；直接暴露 Node 端口则 HOST=0.0.0.0、TRUST_PROXY=0。
+#       若安装目录位于 /home 或 /root 下，请把 ProtectHome 改为 false（会降低加固）。
+
+[Unit]
+Description=Christmas Tree web service
+Documentation=file:///opt/christmas-tree/docs/DEPLOYMENT.md
+# 应用启动只需本机回环与 SQLite，不依赖外网；用 network.target 即可。
+# 不用 network-online.target：在某些环境（如 WSL/慢 DHCP）下 wait-online 会长时间阻塞开机自启。
+After=network.target
+
+[Service]
+Type=simple
+User=christmas-tree
+Group=christmas-tree
+WorkingDirectory=/opt/christmas-tree
+EnvironmentFile=/opt/christmas-tree/.env
+Environment=NODE_ENV=production
+Environment=NODE_OPTIONS=--max-old-space-size=384
+ExecStart=/usr/local/bin/node apps/server/dist/index.js
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=15
+KillSignal=SIGTERM
+LimitNOFILE=4096
+MemoryMax=512M
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/opt/christmas-tree/data
+
+[Install]
+WantedBy=multi-user.target

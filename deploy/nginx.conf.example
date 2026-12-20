@@ -1,0 +1,75 @@
+# Christmas Tree — Nginx 反向代理示例（HTTPS，手动配置证书）
+#
+# 使用前请确认：
+#   · 域名已解析到本机，防火墙/安全组已放行 80/443；
+#   · 后端 .env 已按反代模式配置（`sudo ./install.sh --domain tree.example.com` 会自动写入）：
+#       HOST=127.0.0.1  TRUST_PROXY=1  COOKIE_SECURE=true  PUBLIC_BASE_URL=https://tree.example.com
+#   · 证书已签发（例如 `sudo certbot certonly --standalone -d tree.example.com`，
+#     或先用 deploy/nginx.http-only.conf.example 跑通 HTTP 再 `sudo certbot --nginx -d tree.example.com`）；
+#   · 下面的 ssl_certificate 路径与你的证书实际位置一致（certbot 默认 /etc/letsencrypt/live/<域名>/）。
+#
+# 使用：
+#   sudo cp deploy/nginx.conf.example /etc/nginx/sites-available/christmas-tree
+#   sudo sed -i 's/tree.example.com/你的域名/g' /etc/nginx/sites-available/christmas-tree
+#   sudo ln -sf /etc/nginx/sites-available/christmas-tree /etc/nginx/sites-enabled/christmas-tree
+#   sudo nginx -t && sudo systemctl reload nginx
+#
+# 说明：install.sh 不会安装 Nginx 或修改现有 Nginx 配置；如机器上已有其它站点，
+#       请把下面的 server 块合并进现有配置，不要覆盖已有文件。
+
+server {
+    listen 80;
+    listen [::]:80;
+    server_name tree.example.com;
+
+    # certbot 验证目录可保留；申请到证书后启用 301 跳转
+    location /.well-known/acme-challenge/ {
+        root /var/www/html;
+    }
+
+    location / {
+        return 301 https://$host$request_uri;
+    }
+}
+
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+    http2 on;
+    server_name tree.example.com;
+
+    ssl_certificate     /etc/letsencrypt/live/tree.example.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/tree.example.com/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_prefer_server_ciphers off;
+    ssl_session_cache shared:SSL:10m;
+    ssl_session_timeout 1d;
+
+    # 应用只需要很小的 JSON 请求体；与后端 16kb 限制呼应。
+    client_max_body_size 32k;
+
+    # 安全响应头由应用本身发出（CSP / X-Frame-Options 等）；HSTS 放在 TLS 终止层。
+    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+
+    # 可选：访问日志（默认已记录 method/path/status，不含请求体与 Cookie）
+    access_log /var/log/nginx/christmas-tree.access.log;
+    error_log  /var/log/nginx/christmas-tree.error.log warn;
+
+    gzip on;
+    gzip_types text/plain text/css application/javascript application/json image/svg+xml;
+    gzip_min_length 1024;
+
+    location / {
+        proxy_pass http://127.0.0.1:8787;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Forwarded-Host $host;
+        proxy_connect_timeout 5s;
+        proxy_read_timeout 30s;
+        proxy_send_timeout 30s;
+        proxy_buffering on;
+    }
+}

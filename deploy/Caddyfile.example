@@ -1,0 +1,22 @@
+# Christmas Tree — Caddy 反向代理示例（自动 HTTPS）
+#
+# Caddy 会自动通过 Let's Encrypt / ZeroSSL 申请并续期证书（需要域名解析到本机、
+# 80/443 可从公网访问）。本文件只是示例；install.sh 不会安装 Caddy，也不会改写
+# 你已有的 /etc/caddy/Caddyfile——请手动把下面这段加入现有配置，避免破坏其它站点。
+#
+# 使用：
+#   1) 安装 Caddy（见 https://caddyserver.com/docs/install，选对应发行版）；
+#   2) 把本文件内容合并进 /etc/caddy/Caddyfile（或你现有的 Caddyfile）；
+#      若你已有其它站点，只追加下面这个站点块，不要覆盖整个文件；
+#   3) sudo caddy validate --config /etc/caddy/Caddyfile
+#      sudo systemctl reload caddy
+#   4) 后端 .env：HOST=127.0.0.1、TRUST_PROXY=1、COOKIE_SECURE=true、
+#      PUBLIC_BASE_URL=https://tree.example.com（`install.sh --domain tree.example.com` 会自动写入）。
+#
+# 说明：应用自身已发送 CSP、X-Frame-Options、Referrer-Policy 等安全响应头；
+#       Caddy 无需重复添加。若前面还有 CDN/WAF，请确认其保留 Host 与 X-Forwarded-* 头。
+
+tree.example.com {
+    encode zstd gzip
+    reverse_proxy 127.0.0.1:8787
+}

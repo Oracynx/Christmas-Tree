@@ -1,0 +1,45 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+*.tsbuildinfo
+
+# runtime data
+data/*
+!data/.gitkeep
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+
+# environment / secrets
+.env
+.env.*
+!.env.example
+
+# Cloudflare Workers local state / local secrets
+.wrangler/
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+
+# tests / reports
+test-results/
+playwright-report/
+blob-report/
+coverage/
+
+# local logs & OS files
+*.log
+npm-install.log
+.DS_Store
+Thumbs.db
+
+# python caches (asset/font scripts)
+__pycache__/
+*.pyc
+
+# editor
+.vscode/*
+!.vscode/extensions.json
+.idea/

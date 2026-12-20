@@ -1,0 +1,24 @@
+# Local-only variables for `wrangler dev` (Cloudflare Workers version).
+# Copy this file to `.dev.vars` (git-ignored) and fill in the values.
+# Do NOT commit `.dev.vars`. In production, set ADMIN_PASSWORD as a Worker secret
+# in the Cloudflare dashboard (Settings → Variables and Secrets).
+
+# Required to log in as the administrator. Rules: 8–72 chars, letters + digits,
+# no spaces, must not equal the admin username. If omitted, normal user features
+# still work, but no admin account is created and the admin login explains how
+# to configure it.
+ADMIN_PASSWORD="ChangeMe-Admin-2026"
+
+# Optional: administrator username (default: admin; 2–20 chars, CJK/letters/digits/_).
+ADMIN_USERNAME="admin"
+
+# Optional: canonical public origin used for OG/meta URLs and Origin checks,
+# e.g. https://tree.example.com. Defaults to the request origin.
+# PUBLIC_BASE_URL=""
+
+# Optional: extra blocked words for local content checks (comma separated).
+# BLOCKED_WORDS=""
+
+# Optional: force cookie Secure flag ("1"/"0"). Defaults to the request protocol
+# (HTTPS → Secure). Keep unset for normal local development.
+# COOKIE_SECURE="0"

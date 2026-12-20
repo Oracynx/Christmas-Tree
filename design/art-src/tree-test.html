@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Tree study</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #0b211b; }
+  body { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: radial-gradient(900px 760px at 50% 12%, #1a4536 0%, #0e2b23 42%, #0b211b 68%, #061511 100%); font-family: Georgia, serif; }
+  .stage { position: relative; width: 800px; height: 1000px; }
+  .stage > img.tree { width: 800px; height: 1000px; display: block; }
+  .orn { position: absolute; width: 44px; height: 44px; transform: translate(-50%, -50%) rotate(var(--r)) scale(var(--s)); filter: drop-shadow(0 3px 5px rgba(0,0,0,.45)); }
+  .label { position: fixed; left: 24px; top: 18px; color: #a8b7a5; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; }
+  body.plain .orn { display: none; }
+</style>
+</head>
+<body>
+<div class="label">artisan tree · 800×1000</div>
+<div class="stage">
+  <img class="tree" src="../artisan/tree.svg" alt="">
+</div>
+<script>
+  const params = new URLSearchParams(location.search);
+  if (params.get('plain') === '1') document.body.classList.add('plain');
+  const ROWS = [
+    [28, [44, 56]], [35, [38, 50, 62]], [42, [32, 43, 57, 68]],
+    [49, [28, 38, 50, 62, 72]], [56, [25, 35, 45, 55, 65, 75]],
+    [63, [25, 35, 45, 55, 65, 75]], [70, [22, 31, 40, 50, 60, 69, 78]],
+    [77, [20, 30, 40, 50, 60, 70, 80]], [84, [18, 27, 36, 45, 55, 64, 73, 82]],
+  ];
+  const shapes = ['ball','bell','gift','candy','star','snowflake'];
+  const colors = ['gold','crimson','ivory','blush','sky','emerald'];
+  const stage = document.querySelector('.stage');
+  let i = 0;
+  for (const [y, xs] of ROWS) for (const x of xs) {
+    const s = shapes[i % 6], c = colors[(i * 5 + 2) % 6];
+    const img = document.createElement('img');
+    img.className = 'orn';
+    img.src = `../../apps/web/public/assets/ornaments/${s}-${c}.svg`;
+    img.style.left = x + '%'; img.style.top = y + '%';
+    img.style.setProperty('--r', `${((i * 37) % 21) - 10}deg`);
+    img.style.setProperty('--s', (0.86 + ((y - 28) / 56) * 0.16).toFixed(2));
+    stage.appendChild(img);
+    i++;
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Ornament study</title>
+<style>
+  :root { --pine:#0b211b; --cream:#fbf6ea; --gold:#dfae5c; --mist:#a8b7a5; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: radial-gradient(1200px 700px at 50% -10%, #173d31 0%, #0b211b 55%, #061511 100%); color: var(--cream); font-family: "Segoe UI", sans-serif; }
+  .wrap { padding: 34px 40px 40px; }
+  h1 { font-family: Georgia, serif; font-weight: 500; font-size: 26px; letter-spacing: .06em; margin: 0 0 4px; }
+  .sub { color: var(--mist); font-size: 12px; letter-spacing: .18em; text-transform: uppercase; margin-bottom: 22px; }
+  .cols { display: grid; grid-template-columns: 92px repeat(6, 1fr); gap: 10px 14px; align-items: center; }
+  .head { font-family: Georgia, serif; color: var(--gold); font-size: 13px; letter-spacing: .16em; text-transform: uppercase; text-align: center; padding-bottom: 4px; }
+  .shape-label { font-family: Georgia, serif; font-size: 14px; letter-spacing: .08em; color: #e8d8b8; }
+  .cell { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 8px 6px; border-radius: 14px; background: rgba(255,255,255,.018); border: 1px solid rgba(236,194,122,.08); }
+  .cell img.big { width: 96px; height: 96px; }
+  .cell .small { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .cell .small img { display: block; }
+  .strip { margin-top: 26px; padding: 16px 18px; border-radius: 16px; background: #081a15; border: 1px solid rgba(236,194,122,.12); display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; }
+  .strip span { color: var(--mist); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; margin-right: 8px; }
+  .strip img { width: 40px; height: 40px; }
+  .strip img.small { width: 32px; height: 32px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Ornament study · 手工上釉与金箔</h1>
+  <div class="sub">6 shapes × 6 colours · 96 viewBox · shown 96 / 48 / 32 px</div>
+  <div class="cols" id="grid"></div>
+  <div class="strip" id="strip"></div>
+</div>
+<script>
+  const shapes = ['ball','bell','gift','candy','star','snowflake'];
+  const colors = ['gold','crimson','ivory','blush','sky','emerald'];
+  const grid = document.getElementById('grid');
+  grid.innerHTML += '<div></div>' + colors.map(c => `<div class="head">${c}</div>`).join('');
+  for (const s of shapes) {
+    grid.innerHTML += `<div class="shape-label">${s}</div>`;
+    for (const c of colors) {
+      grid.innerHTML += `<div class="cell"><img class="big" src="../../apps/web/public/assets/ornaments/${s}-${c}.svg" alt=""><div class="small"><img src="../../apps/web/public/assets/ornaments/${s}-${c}.svg" width="48" height="48" alt=""><img src="../../apps/web/public/assets/ornaments/${s}-${c}.svg" width="32" height="32" alt=""></div></div>`;
+    }
+  }
+  const strip = document.getElementById('strip');
+  strip.innerHTML = '<span>40px</span>' + shapes.flatMap(s => colors.map(c => `<img src="../../apps/web/public/assets/ornaments/${s}-${c}.svg" alt="">`)).join('');
+  strip.innerHTML += '<span style="margin-left:14px">32px</span>' + shapes.flatMap(s => colors.map(c => `<img class="small" src="../../apps/web/public/assets/ornaments/${s}-${c}.svg" alt="">`)).join('');
+</script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+# Christmas Tree — Nginx 反向代理示例（仅 HTTP，用于首次申请证书 / 内网 HTTP 反代）
+#
+# 适用场景：
+#   · 还没有 TLS 证书：先用本文件把域名反代到 Node，让 certbot 能通过 HTTP-01 验证；
+#     证书签发后改用 deploy/nginx.conf.example（HTTPS 配置），或直接执行
+#     `sudo certbot --nginx -d tree.example.com` 让 certbot 自动改写为 HTTPS。
+#   · 仅内网使用、暂不启用 HTTPS（此时 .env 应设 COOKIE_SECURE=false、TRUST_PROXY=1）。
+#
+# 使用：
+#   sudo cp deploy/nginx.http-only.conf.example /etc/nginx/sites-available/christmas-tree
+#   sudo sed -i 's/tree.example.com/你的域名/g' /etc/nginx/sites-available/christmas-tree
+#   sudo ln -sf /etc/nginx/sites-available/christmas-tree /etc/nginx/sites-enabled/christmas-tree
+#   sudo nginx -t && sudo systemctl reload nginx
+#
+# 后端 .env（由 `install.sh --domain 你的域名` 自动写入）：
+#   HOST=127.0.0.1  TRUST_PROXY=1  COOKIE_SECURE=true  PUBLIC_BASE_URL=https://你的域名
+# 注意：在 HTTPS 配置完成前，COOKIE_SECURE=true 会让浏览器不发送登录 Cookie；
+#       请先完成证书申请/HTTPS 配置再让用户登录。
+
+server {
+    listen 80;
+    listen [::]:80;
+    server_name tree.example.com;
+
+    # certbot HTTP-01 验证目录（使用 certbot --nginx 时也会用到）
+    location /.well-known/acme-challenge/ {
+        root /var/www/html;
+    }
+
+    client_max_body_size 32k;
+
+    location / {
+        proxy_pass http://127.0.0.1:8787;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Forwarded-Host $host;
+        proxy_connect_timeout 5s;
+        proxy_read_timeout 30s;
+        proxy_send_timeout 30s;
+    }
+}

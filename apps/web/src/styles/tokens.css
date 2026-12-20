@@ -1,0 +1,139 @@
+/* ------------------------------------------------------------------
+   Christmas Tree — design tokens
+   Shared by the public experience and the admin console.
+   Breakpoints (CSS variables cannot be used in media queries):
+     mobile  : 0–639px   (primary target)
+     tablet  : 640–1023px
+     desktop : >= 1024px
+   ------------------------------------------------------------------ */
+
+@font-face {
+  font-family: 'CT Serif';
+  src: url('/assets/fonts/noto-serif-sc-display.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  /* Night / pine */
+  --ink-950: #04110e;
+  --ink-900: #061511;
+  --pine-950: #081a15;
+  --pine-900: #0b211b;
+  --pine-850: #0d261f;
+  --pine-800: #102e25;
+  --pine-700: #173d31;
+  --pine-600: #20503f;
+  --pine-500: #2f6a54;
+  --pine-400: #467f67;
+
+  /* Warm paper */
+  --cream-50: #fbf7ec;
+  --cream-100: #f5eddb;
+  --cream-200: #eadcc1;
+  --cream-300: #d8c5a4;
+  --cream-400: #b9a98a;
+
+  /* Text on dark */
+  --mist: #b3c0ae;
+  --mist-dim: #8b9d90;
+  --mist-faint: #657c70;
+
+  /* Foil gold */
+  --gold-100: #fff6df;
+  --gold-200: #fbe8bf;
+  --gold-300: #f6d89b;
+  --gold-400: #ecc27a;
+  --gold-500: #dfae5c;
+  --gold-600: #c49242;
+  --gold-700: #9c6f2f;
+
+  /* Festive accents */
+  --crimson-300: #f0a59b;
+  --crimson-400: #e07a6d;
+  --crimson-500: #c64a3f;
+  --crimson-600: #a53a32;
+  --crimson-700: #7e2a25;
+  --blush-400: #d99a8a;
+  --sky-400: #8dbacb;
+  --emerald-400: #6fb896;
+
+  /* Semantic */
+  --success: #86c3a0;
+  --warning: #e8bb6e;
+  --danger: #e58a7f;
+  --info: #9bc4d4;
+
+  /* Text on paper (admin & light surfaces) */
+  --text-on-light: #18342a;
+  --text-on-light-soft: #445a4e;
+  --text-on-light-muted: #6b7c70;
+  --paper-bg: #f5f0e4;
+  --paper-surface: #fcf9f2;
+  --paper-raised: #ffffff;
+  --paper-line: rgba(24, 52, 42, 0.13);
+  --paper-line-strong: rgba(24, 52, 42, 0.24);
+
+  /* On dark surface helpers */
+  --text-on-dark: var(--cream-50);
+  --text-on-dark-soft: var(--mist);
+  --line-on-dark: rgba(236, 194, 122, 0.18);
+  --line-on-dark-soft: rgba(245, 237, 219, 0.1);
+
+  /* Typography */
+  --font-display: 'CT Serif', 'Noto Serif SC', 'Songti SC', 'STSong', 'STZhongsong', 'SimSun', Georgia, serif;
+  --font-body: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', 'Source Han Sans SC', sans-serif;
+  --font-ui: var(--font-body);
+  --font-mono: 'SFMono-Regular', 'Cascadia Code', Consolas, 'Liberation Mono', monospace;
+
+  /* Radii */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-pill: 999px;
+
+  /* Shadows & glows */
+  --shadow-soft: 0 18px 50px rgba(0, 0, 0, 0.28);
+  --shadow-lift: 0 26px 70px rgba(0, 0, 0, 0.38);
+  --shadow-glow: 0 0 36px rgba(236, 194, 122, 0.22);
+  --shadow-paper: 0 12px 36px rgba(24, 52, 42, 0.1);
+  --shadow-paper-lift: 0 22px 60px rgba(24, 52, 42, 0.16);
+
+  /* Layout */
+  --container: 1160px;
+  --content: 760px;
+  --header-height: 72px;
+  --gutter: clamp(18px, 4.5vw, 44px);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast: 160ms;
+  --dur-base: 260ms;
+  --dur-slow: 560ms;
+  --dur-reveal: 900ms;
+
+  /* Layers */
+  --z-base: 0;
+  --z-decor: 5;
+  --z-header: 40;
+  --z-dropdown: 50;
+  --z-overlay: 80;
+  --z-modal: 90;
+  --z-toast: 120;
+
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 1ms;
+    --dur-base: 1ms;
+    --dur-slow: 1ms;
+    --dur-reveal: 1ms;
+  }
+}

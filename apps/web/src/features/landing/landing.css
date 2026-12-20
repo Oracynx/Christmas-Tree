@@ -1,0 +1,556 @@
+/* ==================================================================
+   Landing page — a quiet Christmas card
+   ================================================================== */
+
+.landing-main {
+  flex: 1;
+}
+
+.landing-hero {
+  position: relative;
+  padding: clamp(20px, 4vw, 40px) 0 clamp(38px, 7vw, 76px);
+  overflow: clip;
+}
+
+.landing-hero__grid {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(26px, 5vw, 44px);
+}
+
+.landing-hero__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  min-width: 0;
+}
+
+.landing-title {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: var(--font-display);
+  font-size: clamp(40px, 11vw, 68px);
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: 0.012em;
+  color: var(--cream-50);
+  text-shadow: 0 4px 40px rgba(223, 174, 92, 0.18);
+}
+
+.landing-title__line {
+  display: block;
+}
+
+.landing-title__line--accent {
+  color: var(--gold-300);
+  background: linear-gradient(100deg, var(--gold-200) 0%, var(--gold-400) 46%, var(--gold-300) 92%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.landing-lead {
+  max-width: 470px;
+  font-size: clamp(14.5px, 1.7vw, 16px);
+  line-height: 1.9;
+  color: var(--mist);
+}
+
+.br-desktop {
+  display: none;
+}
+
+.landing-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  margin-top: 4px;
+}
+
+.landing-actions .btn {
+  width: 100%;
+}
+
+.landing-cta {
+  min-width: 248px;
+}
+
+.landing-trust {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 2px;
+  font-size: 11.5px;
+  color: var(--mist-dim);
+  letter-spacing: 0.01em;
+}
+
+.landing-trust li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.landing-trust svg {
+  flex: none;
+  color: var(--gold-500);
+}
+
+/* ---------------------------- Hero art ---------------------------- */
+
+.landing-hero__art {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.hero-arch {
+  position: relative;
+  width: min(100%, 350px);
+  padding: 20px 14px 12px;
+  border-radius: 200px 200px 26px 26px;
+  border: 1px solid rgba(236, 194, 122, 0.26);
+  background:
+    radial-gradient(80% 60% at 50% 22%, rgba(236, 194, 122, 0.15), transparent 66%),
+    linear-gradient(180deg, rgba(16, 46, 37, 0.58), rgba(8, 26, 21, 0.42));
+  box-shadow:
+    0 30px 70px rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 rgba(255, 246, 223, 0.14),
+    0 0 54px rgba(236, 194, 122, 0.1);
+  overflow: hidden;
+}
+
+.hero-arch::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  z-index: 2;
+  border-radius: 194px 194px 20px 20px;
+  border: 1px solid rgba(236, 194, 122, 0.15);
+  pointer-events: none;
+}
+
+.hero-arch__glow {
+  position: absolute;
+  top: 8%;
+  left: 50%;
+  width: 72%;
+  height: 54%;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, rgba(236, 194, 122, 0.26), transparent 68%);
+  pointer-events: none;
+  animation: tree-breathe 7s ease-in-out infinite alternate;
+}
+
+.hero-arch__twinkle {
+  position: absolute;
+  z-index: 3;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--gold-200);
+  box-shadow: 0 0 10px 3px rgba(246, 216, 155, 0.6);
+  opacity: 0.6;
+  pointer-events: none;
+  animation: twinkle 3.8s ease-in-out infinite alternate;
+}
+
+.hero-arch__twinkle--a {
+  top: 17%;
+  left: 19%;
+}
+
+.hero-arch__twinkle--b {
+  top: 10%;
+  right: 24%;
+  animation-delay: -1.2s;
+}
+
+.hero-arch__twinkle--c {
+  top: 38%;
+  right: 12%;
+  width: 3px;
+  height: 3px;
+  animation-delay: -2.4s;
+}
+
+.hero-arch__twinkle--d {
+  top: 46%;
+  left: 11%;
+  width: 3px;
+  height: 3px;
+  animation-delay: -0.7s;
+}
+
+.hero-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+}
+
+.hero-stage__tree {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.42));
+}
+
+.hero-stage__ornaments {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-ornament {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: clamp(26px, 8.6%, 42px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) rotate(var(--rot)) scale(var(--scale));
+  transform-origin: 50% 18%;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.35));
+}
+
+.hero-ornament .ornament-art {
+  width: 100%;
+  height: 100%;
+}
+
+.hero-arch__plaque {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 9px 6px 2px;
+}
+
+.hero-arch__plaque-line {
+  width: 34px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(236, 194, 122, 0.5));
+}
+
+.hero-arch__plaque-line:last-child {
+  background: linear-gradient(270deg, transparent, rgba(236, 194, 122, 0.5));
+}
+
+.hero-arch__plaque-text {
+  font-family: var(--font-display);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.36em;
+  color: var(--gold-400);
+  white-space: nowrap;
+}
+
+.landing-hero__caption {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: var(--mist-dim);
+  text-align: center;
+}
+
+.landing-hero__caption svg {
+  flex: none;
+  color: var(--gold-500);
+}
+
+/* ---------------------------- Ritual ------------------------------ */
+
+.landing-ritual {
+  position: relative;
+  padding: clamp(38px, 7vw, 82px) 0;
+  border-top: 1px solid rgba(236, 194, 122, 0.1);
+}
+
+.section-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  max-width: 640px;
+  margin: 0 auto clamp(26px, 4vw, 42px);
+  text-align: center;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 4.2vw, 38px);
+  font-weight: 600;
+  line-height: 1.32;
+  letter-spacing: 0.02em;
+  color: var(--cream-50);
+}
+
+.section-sub {
+  max-width: 520px;
+  font-size: 13px;
+  line-height: 1.9;
+  color: var(--mist);
+}
+
+.ritual-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.ritual-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 22px 78px 22px 4px;
+  border-top: 1px solid rgba(236, 194, 122, 0.18);
+  min-width: 0;
+}
+
+.ritual-card:last-child {
+  border-bottom: 1px solid rgba(236, 194, 122, 0.18);
+}
+
+.ritual-card__num {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--gold-500);
+}
+
+.ritual-card__icon {
+  position: absolute;
+  top: 20px;
+  right: 4px;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(236, 194, 122, 0.2);
+  background: rgba(236, 194, 122, 0.08);
+  color: var(--gold-300);
+}
+
+.ritual-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.ritual-card__title {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--cream-50);
+}
+
+.ritual-card__text {
+  max-width: 300px;
+  font-size: 12.5px;
+  line-height: 1.85;
+  color: var(--mist);
+}
+
+.ritual-card__ornament {
+  position: absolute;
+  right: 8px;
+  bottom: 16px;
+  opacity: 0.92;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
+  transform: rotate(9deg);
+  transition: transform var(--dur-slow) var(--ease-spring);
+}
+
+.ritual-card__ornament .ornament-art {
+  width: 38px;
+  height: 38px;
+}
+
+/* ---------------------------- Closing ----------------------------- */
+
+.landing-closing {
+  padding: clamp(10px, 2vw, 20px) 0 clamp(46px, 8vw, 88px);
+}
+
+.landing-closing__inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: clamp(34px, 6vw, 56px) clamp(20px, 5vw, 48px);
+  border-radius: 26px;
+  border: 1px solid rgba(236, 194, 122, 0.16);
+  background:
+    radial-gradient(80% 100% at 50% 0%, rgba(236, 194, 122, 0.13), transparent 62%),
+    linear-gradient(170deg, rgba(16, 46, 37, 0.56), rgba(8, 26, 21, 0.72));
+  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  text-align: center;
+}
+
+.landing-closing__rule {
+  width: min(100%, 260px);
+}
+
+.landing-quote {
+  font-family: var(--font-display);
+  font-size: clamp(17px, 2.6vw, 25px);
+  font-weight: 500;
+  line-height: 1.95;
+  letter-spacing: 0.03em;
+  color: var(--cream-100);
+}
+
+.landing-closing__note {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--mist-dim);
+}
+
+.landing-closing__ornament {
+  position: absolute;
+  top: 14%;
+  right: 6%;
+  display: none;
+  opacity: 0.85;
+  transform: rotate(12deg);
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.3));
+}
+
+/* ---------------------------- Responsive -------------------------- */
+
+@media (min-width: 520px) {
+  .landing-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    width: auto;
+  }
+
+  .landing-actions .btn {
+    width: auto;
+  }
+
+  .landing-trust {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 5px 18px;
+  }
+}
+
+@media (min-width: 720px) {
+  .landing-closing__ornament {
+    display: block;
+  }
+
+  .hero-arch {
+    width: min(100%, 400px);
+    padding: 22px 16px 14px;
+  }
+}
+
+@media (min-width: 900px) {
+  .ritual-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ritual-card {
+    min-height: 236px;
+    padding: 32px 30px 42px;
+    border-top: 1px solid rgba(236, 194, 122, 0.18);
+    border-left: 1px solid rgba(236, 194, 122, 0.12);
+    border-bottom: 0;
+  }
+
+  .ritual-card:first-child {
+    border-left: 0;
+    padding-left: 4px;
+  }
+
+  .ritual-card:last-child {
+    border-bottom: 0;
+  }
+
+  .ritual-card__icon {
+    top: 30px;
+    right: 26px;
+  }
+
+  .ritual-card__ornament {
+    right: 26px;
+    bottom: 26px;
+  }
+
+  .ritual-card:hover .ritual-card__ornament {
+    transform: rotate(2deg) scale(1.08);
+  }
+
+  .ritual-card__text {
+    max-width: 250px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .landing-hero {
+    padding: clamp(36px, 6vh, 72px) 0 clamp(56px, 8vh, 92px);
+  }
+
+  .landing-hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(360px, 430px);
+    align-items: center;
+    column-gap: clamp(40px, 6vw, 84px);
+    row-gap: 0;
+  }
+
+  .landing-hero__copy {
+    gap: 20px;
+  }
+
+  .landing-title {
+    font-size: clamp(54px, 5.4vw, 74px);
+  }
+
+  .br-desktop {
+    display: inline;
+  }
+
+  .hero-arch {
+    width: 100%;
+    max-width: 430px;
+    padding: 24px 18px 16px;
+  }
+
+  .landing-actions {
+    margin-top: 8px;
+  }
+
+  .landing-hero__caption {
+    font-size: 11.5px;
+  }
+}
+
+/* Ambient sway on larger screens only — keeps mobile light. */
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .hero-ornament .ornament-art {
+    transform-origin: 50% 12%;
+    animation: sway 6.2s ease-in-out infinite alternate;
+    animation-delay: calc(var(--i) * -0.52s);
+  }
+}

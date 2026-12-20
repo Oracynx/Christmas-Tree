@@ -1,0 +1,17 @@
+{
+  "name": "christmas-tree",
+  "version": "1.1.1",
+  "builtAt": "2026-12-15T15:29:40.215Z",
+  "buildNode": "v24.21.0",
+  "buildPlatform": "win32-x64",
+  "runtime": {
+    "node": ">=22.13.0 (recommended: 24 LTS)",
+    "note": "node:sqlite is available without --experimental-sqlite since v22.13.0 / v23.4.0",
+    "dependencies": "bundled in node_modules (production only); no npm install or network required to run"
+  },
+  "build": {
+    "command": "node scripts/build-release.mjs",
+    "sourceDateEpoch": 1797348580,
+    "depsSource": "npm ci (https://registry.npmmirror.com)"
+  }
+}

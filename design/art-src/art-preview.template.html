@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas Tree · 视觉资产预览</title>
+<style>
+  @font-face {
+    font-family: 'CT Serif';
+    src: url(data:font/woff2;base64,__FONT_B64__) format('woff2');
+    font-weight: 400 700;
+    font-style: normal;
+    font-display: swap;
+  }
+  :root {
+    --ink: #061511; --pine-950: #081a15; --pine-900: #0b211b; --pine-800: #102e25;
+    --pine-700: #173d31; --pine-600: #20503f;
+    --cream: #fbf6ea; --cream-2: #f4ead4; --cream-3: #e8d8b8;
+    --gold: #dfae5c; --gold-2: #f6d89b; --gold-3: #ecc27a; --gold-deep: #9c6f2f;
+    --crimson: #c64a3f; --blush: #d99a8a; --sky: #8dbacb; --emerald: #6fb896;
+    --mist: #b3c0ae; --mist-dim: #8b9d90;
+    --line: rgba(236, 194, 122, 0.16); --line-2: rgba(236, 194, 122, 0.3);
+  }
+  * { box-sizing: border-box; }
+  html { min-width: 1280px; background: #061511; }
+  body {
+    margin: 0; color: var(--cream); font-family: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+    background:
+      radial-gradient(1100px 760px at 78% -6%, rgba(32, 80, 63, 0.92) 0%, rgba(16, 46, 37, 0.55) 42%, rgba(6, 21, 17, 0) 72%),
+      radial-gradient(900px 700px at 6% 22%, rgba(23, 61, 49, 0.6) 0%, rgba(6, 21, 17, 0) 70%),
+      linear-gradient(180deg, #0b211b 0%, #081a15 46%, #061511 100%);
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  }
+  .wrap { width: 1280px; margin: 0 auto; padding: 0 48px; }
+  .serif { font-family: 'CT Serif', 'Songti SC', 'SimSun', serif; }
+  .en { font-family: Georgia, 'Times New Roman', serif; }
+  img { display: block; }
+  ::selection { background: rgba(223, 174, 92, 0.32); }
+
+  /* ---------------- top bar ---------------- */
+  .top { border-bottom: 1px solid rgba(236, 194, 122, 0.12); }
+  .top__inner { display: flex; align-items: center; justify-content: space-between; height: 96px; }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .brand img { width: 44px; height: 44px; }
+  .brand__en { font-family: Georgia, serif; font-size: 21px; letter-spacing: 0.06em; color: #f7efdd; line-height: 1.15; }
+  .brand__cn { font-size: 11.5px; letter-spacing: 0.26em; color: var(--mist-dim); margin-top: 5px; }
+  .top__meta { display: flex; align-items: center; gap: 14px; font-family: Georgia, serif; font-size: 11.5px; letter-spacing: 0.3em; color: var(--mist-dim); text-transform: uppercase; }
+  .top__meta i { width: 4px; height: 4px; background: var(--gold); transform: rotate(45deg); opacity: 0.7; }
+
+  /* ---------------- hero ---------------- */
+  .hero { display: flex; align-items: center; gap: 54px; padding: 64px 48px 72px; }
+  .hero__copy { flex: 1; min-width: 0; }
+  .eyebrow { display: flex; align-items: center; gap: 12px; font-family: Georgia, serif; font-size: 13.5px; letter-spacing: 0.38em; color: var(--gold-3); text-transform: uppercase; margin-bottom: 30px; }
+  .eyebrow svg { flex: none; }
+  .hero h1 { margin: 0 0 24px; font-family: 'CT Serif', 'Songti SC', 'SimSun', serif; font-weight: 600; font-size: 66px; line-height: 1.24; letter-spacing: 0.04em; color: var(--cream); text-shadow: 0 4px 40px rgba(0, 0, 0, 0.4); }
+  .hero h1 em { font-style: normal; color: var(--gold-2); }
+  .hero__sub { margin: 0 0 30px; font-size: 16.5px; line-height: 1.95; letter-spacing: 0.04em; color: var(--mist); max-width: 540px; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 34px; }
+  .keywords span { padding: 6px 13px; border: 1px solid var(--line); border-radius: 999px; font-size: 12px; letter-spacing: 0.14em; color: #d9c9a6; background: rgba(255, 255, 255, 0.018); }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
+  .chip { padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line); background: rgba(8, 26, 21, 0.55); font-size: 12.5px; letter-spacing: 0.03em; color: var(--mist); }
+  .chip b { font-family: Georgia, serif; font-weight: 400; color: var(--gold-2); letter-spacing: 0.04em; margin-right: 5px; }
+  .note { font-size: 12px; line-height: 1.8; color: var(--mist-dim); letter-spacing: 0.04em; max-width: 540px; padding-left: 13px; border-left: 2px solid rgba(223, 174, 92, 0.4); }
+
+  .hero__stage { flex: none; width: 460px; }
+  .hero__frame { position: relative; width: 460px; height: 575px; border-radius: 230px 230px 30px 30px; overflow: hidden; background: radial-gradient(340px 320px at 50% 24%, rgba(255, 238, 198, 0.3), transparent 68%), linear-gradient(180deg, #1f513e 0%, #163f31 38%, #0c2a21 74%, #071c16 100%); border: 1px solid rgba(236, 194, 122, 0.42); box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.42), 0 36px 90px rgba(0, 0, 0, 0.5); }
+  .hero__frame::after { content: ''; position: absolute; inset: 9px; border-radius: 221px 221px 22px 22px; border: 1px solid rgba(236, 194, 122, 0.14); pointer-events: none; z-index: 8; }
+  .hero__stage-inner { position: absolute; inset: 0; z-index: 3; }
+  .hero__stage-inner > .tree { width: 100%; height: 100%; }
+  .hero__glow { position: absolute; left: 50%; top: -30px; width: 360px; height: 290px; transform: translateX(-50%); background: radial-gradient(50% 50% at 50% 50%, rgba(255, 240, 205, 0.35), transparent 70%); z-index: 2; pointer-events: none; }
+  .hero__floor { position: absolute; left: 12%; right: 12%; bottom: 10px; height: 34px; background: radial-gradient(50% 50% at 50% 50%, rgba(0, 0, 0, 0.6), transparent 72%); filter: blur(7px); z-index: 2; }
+  .hero__cap { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; padding: 0 8px; font-size: 11.5px; letter-spacing: 0.13em; color: var(--mist-dim); }
+  .hero__cap b { color: var(--gold-3); font-weight: 500; letter-spacing: 0.1em; }
+  .hero__cap span:last-child { font-family: Georgia, serif; letter-spacing: 0.2em; text-transform: uppercase; font-size: 10.5px; opacity: 0.75; }
+
+  .stage .orn { position: absolute; display: block; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.42)); pointer-events: none; }
+  .hero__stage-inner .orn { width: 42px; height: 42px; }
+
+  /* ---------------- bands ---------------- */
+  .band { padding: 64px 0 72px; border-top: 1px solid rgba(236, 194, 122, 0.11); }
+  .band__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; margin-bottom: 36px; }
+  .band__head > div:first-child { max-width: 800px; }
+  .kicker { font-family: Georgia, serif; font-size: 11.5px; letter-spacing: 0.34em; color: var(--gold-3); text-transform: uppercase; margin-bottom: 14px; }
+  .band h2 { margin: 0 0 12px; font-family: 'CT Serif', 'Songti SC', 'SimSun', serif; font-weight: 600; font-size: 36px; line-height: 1.3; letter-spacing: 0.03em; color: var(--cream); }
+  .band__desc { margin: 0; font-size: 14px; line-height: 1.9; letter-spacing: 0.03em; color: var(--mist); }
+  .band__stat { flex: none; text-align: right; font-family: Georgia, serif; color: var(--gold-2); font-size: 13px; letter-spacing: 0.12em; line-height: 1.9; white-space: nowrap; }
+  .band__stat span { display: block; color: var(--mist-dim); font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 11.5px; letter-spacing: 0.08em; }
+
+  /* ---------------- tree pair ---------------- */
+  .tree-grid { display: grid; grid-template-columns: 1fr 1fr 0.86fr; gap: 22px; align-items: stretch; }
+  .tree-card { margin: 0; padding: 16px; border-radius: 20px; border: 1px solid var(--line); background: linear-gradient(180deg, rgba(16, 46, 37, 0.72), rgba(8, 26, 21, 0.82)); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.24); display: flex; flex-direction: column; }
+  .tree-card__stage { position: relative; width: 100%; aspect-ratio: 4 / 5; border-radius: 14px; overflow: hidden; background: radial-gradient(300px 330px at 50% 34%, #1b4536 0%, #0f2c24 46%, #081b15 78%, #061511 100%); border: 1px solid rgba(236, 194, 122, 0.1); }
+  .tree-card__stage > img.tree { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .tree-card__stage .orn { width: 34px; height: 34px; }
+  .tree-card figcaption { margin-top: 13px; font-size: 12px; line-height: 1.7; color: var(--mist); letter-spacing: 0.03em; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .tree-card figcaption .tag { flex: none; padding: 2px 8px; border-radius: 999px; border: 1px solid rgba(236, 194, 122, 0.28); background: rgba(223, 174, 92, 0.08); color: var(--gold-2); font-family: Georgia, serif; font-size: 10.5px; letter-spacing: 0.1em; }
+  .tree-card figcaption .right { margin-left: auto; color: var(--mist-dim); font-size: 11px; letter-spacing: 0.06em; }
+
+  .spec-panel { padding: 22px 22px 20px; border-radius: 20px; border: 1px solid var(--line); background: linear-gradient(180deg, rgba(16, 46, 37, 0.5), rgba(8, 26, 21, 0.7)); display: flex; flex-direction: column; gap: 16px; }
+  .spec-panel__title { font-family: Georgia, serif; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold-3); }
+  .spec-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .spec-list li { display: flex; gap: 10px; font-size: 12px; line-height: 1.65; color: var(--mist); letter-spacing: 0.02em; }
+  .spec-list li::before { content: ''; flex: none; width: 5px; height: 5px; margin-top: 6px; background: var(--gold); transform: rotate(45deg); opacity: 0.75; }
+  .spec-list b { color: #efe3c8; font-weight: 500; }
+  .cov { margin-top: 2px; border-top: 1px dashed rgba(236, 194, 122, 0.16); padding-top: 14px; }
+  .cov__row { display: flex; align-items: center; justify-content: space-between; font-size: 11px; letter-spacing: 0.04em; color: var(--mist-dim); padding: 3px 0; }
+  .cov__row b { color: var(--gold-2); font-weight: 500; font-family: Georgia, serif; letter-spacing: 0.04em; }
+  .cov__row i { flex: 1; height: 1px; margin: 0 10px; background: linear-gradient(90deg, rgba(223, 174, 92, 0.35), rgba(223, 174, 92, 0.06)); }
+  .cov__ok { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 11.5px; color: #b9d6b4; letter-spacing: 0.03em; }
+  .cov__ok svg { flex: none; }
+  .swatches { display: flex; gap: 8px; margin-top: 4px; }
+  .swatch { flex: 1; text-align: center; font-family: Georgia, serif; font-size: 8.5px; letter-spacing: 0.03em; color: var(--mist-dim); }
+  .swatch i { display: block; height: 26px; border-radius: 7px; border: 1px solid rgba(255, 255, 255, 0.1); margin-bottom: 5px; }
+
+  /* ---------------- ornaments ---------------- */
+  .orn-grid { display: grid; grid-template-columns: 86px repeat(6, 1fr); gap: 8px 10px; align-items: center; }
+  .orn-head { font-family: Georgia, serif; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold-3); text-align: center; padding-bottom: 4px; }
+  .orn-shape { font-family: Georgia, serif; font-size: 14px; letter-spacing: 0.06em; color: #eee3ca; }
+  .orn-shape small { display: block; font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 10px; letter-spacing: 0.1em; color: var(--mist-dim); margin-top: 3px; }
+  .orn-cell { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 9px 4px; border-radius: 14px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.026), rgba(255, 255, 255, 0.008)); border: 1px solid rgba(236, 194, 122, 0.08); }
+  .orn-cell img.big { width: 88px; height: 88px; }
+  .orn-cell img.sm { width: 40px; height: 40px; filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.4)); }
+  .orn-strips { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 20px; }
+  .orn-strip { padding: 14px 16px 16px; border-radius: 16px; border: 1px solid var(--line); background: rgba(8, 26, 21, 0.55); }
+  .orn-strip__label { display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px; }
+  .orn-strip__label b { font-family: Georgia, serif; font-size: 15px; color: var(--gold-2); font-weight: 400; letter-spacing: 0.05em; }
+  .orn-strip__label span { font-size: 10.5px; letter-spacing: 0.12em; color: var(--mist-dim); }
+  .orn-strip__row { display: flex; flex-wrap: wrap; gap: 7px 8px; align-items: center; }
+  .orn-strip__row img { filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.38)); }
+
+  /* ---------------- brand & OG ---------------- */
+  .brand-grid { display: grid; grid-template-columns: 400px 1fr; gap: 24px; align-items: stretch; }
+  .brand-col { display: flex; flex-direction: column; gap: 14px; }
+  .brand-card { padding: 16px 18px 18px; border-radius: 18px; border: 1px solid var(--line); }
+  .brand-card--dark { background: linear-gradient(180deg, rgba(16, 46, 37, 0.7), rgba(8, 26, 21, 0.86)); }
+  .brand-card--light { background: linear-gradient(180deg, #fbf6ea, #efe4cb); border-color: rgba(156, 111, 47, 0.25); }
+  .brand-card__label { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--mist-dim); margin-bottom: 12px; font-family: Georgia, serif; white-space: nowrap; }
+  .brand-card__label b { color: var(--gold-2); font-weight: 400; letter-spacing: 0.12em; }
+  .brand-card--light .brand-card__label { color: #8a7a5c; }
+  .brand-card--light .brand-card__label b { color: #8a5f27; }
+  .marks { display: flex; align-items: flex-end; gap: 20px; }
+  .marks img { display: block; }
+  .brand-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; flex: 1; }
+  .brand-row .brand-card { display: flex; flex-direction: column; }
+  .brand-row .marks { margin-top: auto; align-items: center; gap: 14px; }
+  .tape { font-size: 10px; letter-spacing: 0.06em; color: var(--mist-dim); line-height: 1.6; }
+  .og-col { display: flex; flex-direction: column; }
+  .og-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+  .og-head .tag { padding: 3px 9px; border-radius: 999px; border: 1px solid rgba(236, 194, 122, 0.28); background: rgba(223, 174, 92, 0.08); color: var(--gold-2); font-family: Georgia, serif; font-size: 10.5px; letter-spacing: 0.1em; }
+  .og-head span:last-child { font-size: 10.5px; letter-spacing: 0.14em; color: var(--mist-dim); }
+  .og-frame { border-radius: 16px; overflow: hidden; border: 1px solid var(--line-2); box-shadow: 0 26px 70px rgba(0, 0, 0, 0.45); }
+  .og-frame img { width: 100%; height: auto; }
+  .og-note { margin-top: 14px; font-size: 11.5px; line-height: 1.85; color: var(--mist-dim); letter-spacing: 0.03em; }
+
+  /* ---------------- typography ---------------- */
+  .type-grid { display: grid; grid-template-columns: minmax(0, 1fr) 356px; gap: 24px; align-items: stretch; }
+  .type-card { min-width: 0; padding: 28px 30px; border-radius: 20px; border: 1px solid var(--line); background: linear-gradient(180deg, rgba(16, 46, 37, 0.62), rgba(8, 26, 21, 0.82)); }
+  .type-big { font-family: 'CT Serif', 'Songti SC', 'SimSun', serif; font-weight: 600; font-size: 58px; line-height: 1.3; letter-spacing: 0.05em; color: #fbf6ea; margin-bottom: 6px; }
+  .type-big em { font-style: normal; color: var(--gold-2); }
+  .type-sub { font-family: Georgia, serif; font-size: 14px; letter-spacing: 0.3em; color: var(--gold-3); text-transform: uppercase; margin-bottom: 28px; }
+  .weights { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; border-top: 1px dashed rgba(236, 194, 122, 0.16); padding-top: 22px; }
+  .type-ui { margin-top: 24px; padding-top: 18px; border-top: 1px dashed rgba(236, 194, 122, 0.12); display: flex; flex-direction: column; gap: 9px; }
+  .ui-line { font-family: 'CT Serif', 'Songti SC', 'SimSun', serif; font-size: 15.5px; line-height: 1.7; letter-spacing: 0.03em; color: var(--mist); }
+  .weight b { display: block; font-family: Georgia, serif; font-size: 11px; letter-spacing: 0.14em; color: var(--gold-3); font-weight: 400; margin-bottom: 8px; }
+  .weight span { display: block; font-family: 'CT Serif', 'Songti SC', 'SimSun', serif; font-size: 18px; letter-spacing: 0.01em; color: #eee4cd; white-space: nowrap; }
+  .type-facts { padding: 24px 22px; border-radius: 20px; border: 1px solid var(--line); background: rgba(8, 26, 21, 0.6); display: flex; flex-direction: column; gap: 0; }
+  .fact { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 9px 0; border-bottom: 1px dashed rgba(236, 194, 122, 0.12); font-size: 11.5px; }
+  .fact:last-of-type { border-bottom: 0; }
+  .fact span { flex: none; color: var(--mist-dim); letter-spacing: 0.1em; }
+  .fact b { color: #e9dcc0; font-weight: 500; text-align: right; letter-spacing: 0.02em; font-family: Georgia, 'PingFang SC', sans-serif; }
+  .fact b.mono { font-family: 'SFMono-Regular', Consolas, monospace; font-size: 10.5px; letter-spacing: 0; color: var(--gold-2); }
+  .type-facts .hint { margin-top: auto; padding-top: 14px; font-size: 10.5px; line-height: 1.8; color: var(--mist-dim); letter-spacing: 0.02em; }
+
+  /* ---------------- manifest / footer ---------------- */
+  .foot { padding: 54px 0 56px; border-top: 1px solid rgba(236, 194, 122, 0.11); }
+  .foot__top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 26px; }
+  .foot__brand { display: flex; align-items: center; gap: 12px; font-family: Georgia, serif; font-size: 16px; letter-spacing: 0.06em; color: #f4ecd9; }
+  .foot__brand img { width: 30px; height: 30px; }
+  .foot__brand span { color: var(--mist-dim); font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 11px; letter-spacing: 0.16em; margin-left: 6px; }
+  .foot__note { font-size: 10.5px; letter-spacing: 0.16em; color: var(--mist-dim); text-transform: uppercase; font-family: Georgia, serif; }
+  table.manifest { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+  table.manifest th { text-align: left; font-family: Georgia, serif; font-weight: 400; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-3); padding: 0 10px 9px 0; border-bottom: 1px solid rgba(236, 194, 122, 0.2); }
+  table.manifest td { padding: 8px 10px 8px 0; border-bottom: 1px dashed rgba(236, 194, 122, 0.1); color: var(--mist); letter-spacing: 0.02em; }
+  table.manifest td:first-child { color: #e9dcc0; font-family: 'SFMono-Regular', Consolas, monospace; font-size: 10.5px; }
+  table.manifest td.num, table.manifest th.num { text-align: right; font-family: Georgia, serif; letter-spacing: 0.04em; color: var(--gold-2); padding-right: 0; }
+  table.manifest td.num { color: #e3cfa4; }
+  .budget { display: flex; align-items: center; gap: 12px; margin-top: 18px; padding: 12px 16px; border-radius: 12px; border: 1px solid rgba(236, 194, 122, 0.16); background: rgba(8, 26, 21, 0.55); font-size: 11.5px; line-height: 1.7; color: var(--mist); letter-spacing: 0.02em; }
+  .budget svg { flex: none; }
+  .budget b { color: var(--gold-2); font-weight: 500; }
+  .budget .dim { color: var(--mist-dim); }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top__inner">
+    <div class="brand">
+      <img src="../apps/web/public/assets/mark.svg" alt="">
+      <div>
+        <div class="brand__en">Christmas Tree</div>
+        <div class="brand__cn">视觉资产预览 · VISUAL ART REVIEW</div>
+      </div>
+    </div>
+    <div class="top__meta"><span>Original artwork</span><i></i><span>Christmas 2026</span><i></i><span>v1.0</span></div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero__copy">
+    <div class="eyebrow">
+      <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.6l2.6 6.6 7.1.5-5.4 4.5 1.7 6.9L12 16.4 6 20.1l1.7-6.9L2.3 8.7l7.1-.5z" fill="#ecc27a"/></svg>
+      A TREE OF WISHES
+    </div>
+    <h1>把祝福，<br>留在<em>时间</em>里</h1>
+    <p class="hero__sub">一棵只属于你的圣诞树 —— 原创手绘感插画、手工上釉与金箔饰品、旧式贺卡的温度。<br>深松绿夜色里，暖金色星光从树顶洒下，所有祝福都安静地挂在枝头。</p>
+    <div class="keywords">
+      <span>安静平安夜</span><span>深松林</span><span>暖金烛光</span><span>手工饰品</span><span>旧式贺卡</span>
+    </div>
+    <div class="chips">
+      <span class="chip"><b>tree.svg</b>800×1000 · 118.5KB</span>
+      <span class="chip"><b>36</b>ornaments · 6 shapes × 6 colors</span>
+      <span class="chip"><b>1</b>font · Noto Serif SC 子集 268KB</span>
+    </div>
+    <div class="note">全部视觉资产均为原创 SVG / 绘制：无外部图片、无位图嵌入、无第三方素材。树本身不画装饰球，装饰物由应用按 48 个落点叠加；暖灯串、金丝带、松果与树座为内置细节。</div>
+  </div>
+  <div class="hero__stage">
+    <div class="hero__frame">
+      <div class="hero__glow"></div>
+      <div class="hero__floor"></div>
+      <div class="hero__stage-inner stage" id="heroStage">
+        <img class="tree" src="../apps/web/public/assets/tree.svg" alt="">
+      </div>
+    </div>
+    <div class="hero__cap"><span><b>整树 + 48 个装饰物</b> · 真实落点叠加</span><span>in-app composition</span></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="band__head">
+      <div>
+        <div class="kicker">01 · Tree illustration</div>
+        <h2>一棵饱满的老式冷杉，四层松枝与暖金丝带</h2>
+        <p class="band__desc">800×1000 透明底主树：树顶星中心 (400, 80)；四层裙摆式松枝覆盖 y≈160–890；内置 29 颗暖灯、螺旋金丝带、4 枚松果、雪点与黄铜箍木质树座。树冠按 48 个落点行做包络，每一行都留出 4–7% 的呼吸边。</p>
+      </div>
+      <div class="band__stat">93 boughs · 4 tiers<br>3,300+ strokes<span>纯 SVG 路径 · 无位图 · 无外链</span></div>
+    </div>
+    <div class="tree-grid">
+      <figure class="tree-card">
+        <div class="tree-card__stage tree-card__stage--plain">
+          <img class="tree" src="../apps/web/public/assets/tree.svg" alt="">
+        </div>
+        <figcaption><span class="tag">tree.svg</span>整树 · 灯串 / 金丝带 / 松果 / 树座<span class="right">118.5 KB</span></figcaption>
+      </figure>
+      <figure class="tree-card">
+        <div class="tree-card__stage stage" id="coverageStage">
+          <img class="tree" src="../apps/web/public/assets/tree.svg" alt="">
+        </div>
+        <figcaption><span class="tag">48 / 48</span>落点叠加 · 无悬空<span class="right">core/ornaments.ts</span></figcaption>
+      </figure>
+      <aside class="spec-panel">
+        <div class="spec-panel__title">Design notes &amp; coverage</div>
+        <ul class="spec-list">
+          <li><span><b>树顶星 (400, 80)</b>：五角折面金箔星 + 多层柔光晕 + 四芒星尘；树顶以一枚金丝带蝴蝶结衔接。</span></li>
+          <li><span><b>松枝</b>：4 层裙摆、90 支主枝 + 3 支顶枝；每支带暗底、亮脊、针叶扇与 4–6 根外缘针簇，深松绿叠出体积。</span></li>
+          <li><span><b>灯光</b>：29 颗暖灯（少量主灯带四芒星闪），避让 48 个落点，给装饰物留出呼吸。</span></li>
+          <li><span><b>金丝带</b>：3 圈螺旋细丝带（约 3.2px），带暗影、亮边与金珠；两端收尖藏入枝叶。</span></li>
+          <li><span><b>树座</b>：木质桶身 + 两道黄铜箍/铆钉 + 深红蝴蝶结与金坠星；雪点、浆果、松枝收边。</span></li>
+        </ul>
+        <div class="cov">
+          <div class="cov__row"><span>y=28% · x 44–56</span><i></i><b>crown ≈ 34–66</b></div>
+          <div class="cov__row"><span>y=42% · x 32–68</span><i></i><b>crown ≈ 24–76</b></div>
+          <div class="cov__row"><span>y=56% · x 25–75</span><i></i><b>crown ≈ 18–82</b></div>
+          <div class="cov__row"><span>y=70% · x 22–78</span><i></i><b>crown ≈ 14–86</b></div>
+          <div class="cov__row"><span>y=84% · x 18–82</span><i></i><b>crown ≈ 8–92</b></div>
+          <div class="cov__ok">
+            <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.2 5.2L20 6.8" fill="none" stroke="#9fce9b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            48 个落点 + 半径 40px 圆域 α 检测：0 缺口（最低 α=168）
+          </div>
+        </div>
+        <div>
+          <div class="spec-panel__title" style="margin-bottom:9px">Palette</div>
+          <div class="swatches">
+            <div class="swatch"><i style="background:#0b211b"></i>pine 900</div>
+            <div class="swatch"><i style="background:#173d31"></i>pine 700</div>
+            <div class="swatch"><i style="background:#dfae5c"></i>gold</div>
+            <div class="swatch"><i style="background:#fbf6ea"></i>cream</div>
+            <div class="swatch"><i style="background:#c64a3f"></i>crimson</div>
+            <div class="swatch"><i style="background:#8dbacb"></i>sky</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="band__head">
+      <div>
+        <div class="kicker">02 · Ornaments</div>
+        <h2>六种形状，六种釉色，一套金箔</h2>
+        <p class="band__desc">ball · bell · gift · candy · star · snowflake × gold · crimson · ivory · blush · sky · emerald。96×96 viewBox、透明底；统一挂环与金箔星尘母题，上釉高光、深底反光与金属细节；同形状跨配色轮廓完全一致，32–48px 仍清晰可辨。</p>
+      </div>
+      <div class="band__stat">36 files · 190.7 KB<br>avg 5.3 KB · max 7.3 KB<span>每件均可独立着色的原创 SVG</span></div>
+    </div>
+    <div class="orn-grid" id="ornGrid"></div>
+    <div class="orn-strips">
+      <div class="orn-strip">
+        <div class="orn-strip__label"><b>40px</b><span>树上挂载尺寸参考 · 实际观感</span></div>
+        <div class="orn-strip__row" id="ornRow40"></div>
+      </div>
+      <div class="orn-strip">
+        <div class="orn-strip__label"><b>32px</b><span>最小展示尺寸 · 轮廓与光泽仍可辨</span></div>
+        <div class="orn-strip__row" id="ornRow32"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="band__head">
+      <div>
+        <div class="kicker">03 · Brand &amp; share</div>
+        <h2>星顶金树 · 深底与浅底都成立的品牌标</h2>
+        <p class="band__desc">mark.svg 以「圆徽 + 金箔冷杉 + 星顶 + 松绿底」构成：深底靠金环与金树发亮，浅底靠松绿圆徽成立；favicon 为圆角深绿底版本，apple-touch-icon 为 180×180 不透明版。OG 卡沿用同一套夜色、金箔与排印，主树与 19 件饰品共同出现。</p>
+      </div>
+      <div class="band__stat">mark 5.4KB · favicon 4.3KB<br>apple-touch-icon 33.6KB<span>OG 1200×630 · 137.7KB</span></div>
+    </div>
+    <div class="brand-grid">
+      <div class="brand-col">
+        <div class="brand-card brand-card--dark">
+          <div class="brand-card__label"><span>mark.svg · 深底</span><b>64 viewBox</b></div>
+          <div class="marks">
+            <img src="../apps/web/public/assets/mark.svg" width="72" height="72" alt="">
+            <img src="../apps/web/public/assets/mark.svg" width="48" height="48" alt="">
+            <img src="../apps/web/public/assets/mark.svg" width="32" height="32" alt="">
+            <img src="../apps/web/public/assets/mark.svg" width="24" height="24" alt="">
+          </div>
+        </div>
+        <div class="brand-card brand-card--light">
+          <div class="brand-card__label"><span>mark.svg · 浅底</span><b>cream paper</b></div>
+          <div class="marks">
+            <img src="../apps/web/public/assets/mark.svg" width="72" height="72" alt="">
+            <img src="../apps/web/public/assets/mark.svg" width="48" height="48" alt="">
+            <img src="../apps/web/public/assets/mark.svg" width="32" height="32" alt="">
+            <img src="../apps/web/public/assets/mark.svg" width="24" height="24" alt="">
+          </div>
+        </div>
+        <div class="brand-row">
+          <div class="brand-card brand-card--dark">
+            <div class="brand-card__label"><span>favicon.svg</span><b>64</b></div>
+            <div class="marks">
+              <img src="../apps/web/public/assets/favicon.svg" width="64" height="64" alt="">
+              <img src="../apps/web/public/assets/favicon.svg" width="32" height="32" alt="">
+              <img src="../apps/web/public/assets/favicon.svg" width="20" height="20" alt="">
+            </div>
+          </div>
+          <div class="brand-card brand-card--dark">
+            <div class="brand-card__label"><span>apple-touch</span><b>180×180</b></div>
+            <div class="marks">
+              <img src="../apps/web/public/assets/apple-touch-icon.png" width="88" height="88" style="border-radius:20px" alt="">
+              <span class="tape">PNG<br>33.6KB<br>不透明底</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="og-col">
+        <div class="og-head"><span class="tag">og-card.png</span><span>1200 × 630 · 137.7KB · 微信 / 社交分享预览</span></div>
+        <div class="og-frame"><img src="../apps/web/public/assets/og-card.png" alt="Christmas Tree · 把祝福，留在时间里"></div>
+        <div class="og-note">深松绿夜色 + 主树与 19 件装饰物 + 品牌标；金色星、标题 <b style="color:#e9dcc0;font-weight:500">Christmas Tree</b>、副标题「把祝福，留在时间里」、小字 <b style="color:#e9dcc0;font-weight:500">A TREE OF WISHES</b>。中文使用自托管 Noto Serif SC 子集（600），英文使用 Georgia；旧式贺卡式细金框、角饰、颗粒与雪点。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="band__head">
+      <div>
+        <div class="kicker">04 · Typography</div>
+        <h2>Noto Serif SC 子集，只带 UI 真正需要的字</h2>
+        <p class="band__desc">从本机 NotoSerifSC-VF.ttf 子集化：保留 wght 轴 400–700，收进静态 UI 文案、常用标点、拉丁字母与数字；动态用户名 / 树名 / 留言回退系统字体。单文件 268.1KB，覆盖 apps/web/src、packages/core/src 与内置 UI 词表全部用字。</p>
+      </div>
+      <div class="band__stat">268.1 KB · variable 400–700<br>908 chars · 765 CJK · 932 glyphs<span>SIL Open Font License 1.1</span></div>
+    </div>
+    <div class="type-grid">
+      <div class="type-card">
+        <div class="type-big">把祝福，留在<em>时间</em>里</div>
+        <div class="type-sub">A TREE OF WISHES · 圣诞树 · Christmas Tree</div>
+        <div class="weights">
+          <div class="weight"><b>400 · Regular</b><span style="font-weight:400">把祝福，留在时间里</span></div>
+          <div class="weight"><b>500 · Medium</b><span style="font-weight:500">把祝福，留在时间里</span></div>
+          <div class="weight"><b>600 · SemiBold</b><span style="font-weight:600">把祝福，留在时间里</span></div>
+          <div class="weight"><b>700 · Bold</b><span style="font-weight:700">把祝福，留在时间里</span></div>
+        </div>
+        <div class="type-ui">
+          <div class="ui-line" style="font-weight:400">还没有人挂上祝福，把链接分享给朋友吧。</div>
+          <div class="ui-line" style="font-weight:500;font-size:13px;letter-spacing:.1em;color:#c9b98f">到点自动揭晓 · 仅树主人可拆开 · 匿名留言不会显示你的身份</div>
+          <div class="ui-line" style="font-weight:600;font-size:13px;letter-spacing:.1em;color:#d8b67a">圣诞快乐 · 平安喜乐 · 愿所有美好如期而至</div>
+        </div>
+      </div>
+      <div class="type-facts">
+        <div class="fact"><span>字体</span><b>Noto Serif SC</b></div>
+        <div class="fact"><span>文件</span><b class="mono">noto-serif-sc-display.woff2</b></div>
+        <div class="fact"><span>体积</span><b>268.1 KB · 274,500 B</b></div>
+        <div class="fact"><span>字形 / 字符</span><b>932 glyphs · 908 chars</b></div>
+        <div class="fact"><span>汉字覆盖</span><b>765 CJK · 143 拉丁/标点</b></div>
+        <div class="fact"><span>可变字重</span><b>wght 400–700（默认 400）</b></div>
+        <div class="fact"><span>许可</span><b>SIL OFL 1.1 · fonts/OFL.txt</b></div>
+        <div class="fact"><span>来源</span><b>NotoSerifSC-VF.ttf 子集</b></div>
+        <div class="fact"><span>覆盖</span><b>web 515 · core 302 · base 521 字</b></div>
+        <div class="hint">重跑：<b style="color:#e9dcc0;font-weight:500">python scripts/subset-fonts.py</b>。脚本会重新扫描 apps/web/src、packages/core/src、apps/server/src 与内置 UI 词表，输出字体与 design/font-coverage.txt。缺失字形显示时回退 <b style="color:#e9dcc0;font-weight:500">"Songti SC", "STSong", "SimSun", serif</b>。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__top">
+      <div class="foot__brand"><img src="../apps/web/public/assets/mark.svg" alt="">Christmas Tree<span>视觉资产清单 · MANIFEST</span></div>
+      <div class="foot__note">Original artwork · no external images · no bitmap embeds</div>
+    </div>
+    <table class="manifest">
+      <thead><tr><th>File</th><th>Notes</th><th class="num">Size</th></tr></thead>
+      <tbody>
+        <tr><td>assets/tree.svg</td><td>800×1000 透明底主树插画；4 层松枝、灯串、金丝带、松果、树座；不含装饰球</td><td class="num">118.5 KB</td></tr>
+        <tr><td>assets/ornaments/*.svg</td><td>36 件 = 6 shapes × 6 colors；96×96 viewBox，透明底，手工上釉 / 金箔质感</td><td class="num">190.7 KB</td></tr>
+        <tr><td>assets/mark.svg</td><td>64×64 品牌标；深底 / 浅底均可辨识</td><td class="num">5.4 KB</td></tr>
+        <tr><td>assets/favicon.svg</td><td>64×64 深绿圆角底 + 金树</td><td class="num">4.3 KB</td></tr>
+        <tr><td>assets/apple-touch-icon.png</td><td>180×180 不透明底；圆徽金树，iOS 自动圆角</td><td class="num">33.6 KB</td></tr>
+        <tr><td>assets/og-card.png</td><td>1200×630 分享卡；主树 + 19 件装饰物 + 标题 / 副标题 / 小字</td><td class="num">137.7 KB</td></tr>
+        <tr><td>assets/fonts/noto-serif-sc-display.woff2</td><td>Noto Serif SC 子集 · wght 400–700 · 932 glyphs / 908 chars（765 CJK）</td><td class="num">268.1 KB</td></tr>
+        <tr><td>assets/fonts/OFL.txt</td><td>SIL Open Font License 1.1 + 来源与子集说明</td><td class="num">5.1 KB</td></tr>
+      </tbody>
+    </table>
+    <div class="budget">
+      <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 6.6 7.1.5-5.4 4.5 1.7 6.9L12 16.9 6 20.5l1.7-6.9L2.3 9.1l7.1-.5z" fill="none" stroke="#dfae5c" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      <span><b>首屏资源估算</b>：着陆页（树 + 9 件首屏装饰 + 字体）≈ 118.5 + 48 + 268.1 ≈ <b>435 KB</b>，在 500KB 预算内；树页叠满 48 件时约 <b>577 KB</b>（树 118.5 + 饰品 190.7 + 字体 268.1），其中 36 件饰品可按需懒加载。OG 卡不计入首屏。</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const SHAPES = ['ball', 'bell', 'gift', 'candy', 'star', 'snowflake'];
+  const COLORS = ['gold', 'crimson', 'ivory', 'blush', 'sky', 'emerald'];
+  const ROWS = [
+    [28, [44, 56]], [35, [38, 50, 62]], [42, [32, 43, 57, 68]],
+    [49, [28, 38, 50, 62, 72]], [56, [25, 35, 45, 55, 65, 75]],
+    [63, [25, 35, 45, 55, 65, 75]], [70, [22, 31, 40, 50, 60, 69, 78]],
+    [77, [20, 30, 40, 50, 60, 70, 80]], [84, [18, 27, 36, 45, 55, 64, 73, 82]],
+  ];
+  const SLOTS = [];
+  ROWS.forEach(([y, xs]) => xs.forEach((x) => SLOTS.push({ x, y })));
+
+  function ornamentFor(i) {
+    const slot = SLOTS[i];
+    const shape = SHAPES[i % 6];
+    const color = COLORS[(i * 5 + 2) % 6];
+    return { slot, shape, color, rot: -10 + ((i * 37) % 21) + (((slot.y / 7) | 0) % 3) - 1, scale: +(0.86 + ((slot.y - 28) / 56) * 0.16).toFixed(2) };
+  }
+  function makeOrn(i) {
+    const o = ornamentFor(i);
+    const img = document.createElement('img');
+    img.className = 'orn';
+    img.alt = '';
+    img.src = `../apps/web/public/assets/ornaments/${o.shape}-${o.color}.svg`;
+    img.style.left = o.slot.x + '%';
+    img.style.top = o.slot.y + '%';
+    img.style.transform = `translate(-50%, -50%) rotate(${o.rot}deg) scale(${o.scale})`;
+    return img;
+  }
+  const heroStage = document.getElementById('heroStage');
+  const covStage = document.getElementById('coverageStage');
+  SLOTS.forEach((_, i) => {
+    heroStage.appendChild(makeOrn(i));
+    covStage.appendChild(makeOrn(i));
+  });
+
+  // ---- ornament study grid ----
+  const grid = document.getElementById('ornGrid');
+  let html = '<div></div>' + COLORS.map((c) => `<div class="orn-head">${c}</div>`).join('');
+  for (const s of SHAPES) {
+    const notes = { ball: '上釉圆球', bell: '金箔铃铛', gift: '手扎礼盒', candy: '糖纸包裹', star: '折面星', snowflake: '六出雪花' };
+    html += `<div class="orn-shape">${s}<small>${notes[s]}</small></div>`;
+    for (const c of COLORS) {
+      html += `<div class="orn-cell"><img class="big" src="../apps/web/public/assets/ornaments/${s}-${c}.svg" alt="${s} ${c}"><img class="sm" src="../apps/web/public/assets/ornaments/${s}-${c}.svg" alt=""></div>`;
+    }
+  }
+  grid.innerHTML = html;
+
+  const strip40 = document.getElementById('ornRow40');
+  const strip32 = document.getElementById('ornRow32');
+  for (const s of SHAPES) for (const c of COLORS) {
+    const a = new Image(); a.src = `../apps/web/public/assets/ornaments/${s}-${c}.svg`; a.width = 40; a.height = 40; a.alt = '';
+    strip40.appendChild(a);
+    const b = new Image(); b.src = `../apps/web/public/assets/ornaments/${s}-${c}.svg`; b.width = 32; b.height = 32; b.alt = '';
+    strip32.appendChild(b);
+  }
+</script>
+</body>
+</html>

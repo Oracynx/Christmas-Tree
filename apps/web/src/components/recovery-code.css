@@ -1,0 +1,242 @@
+/* Identity confirmation code: post-login notice + account settings card. */
+
+.recovery-notice {
+  gap: 0;
+}
+
+.recovery-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  padding: 22px 22px 18px;
+  color: var(--cream-50);
+  background:
+    radial-gradient(120% 130% at 12% -10%, rgba(236, 194, 122, 0.22), transparent 58%),
+    linear-gradient(155deg, #102e25 0%, #0b211b 54%, #071813 100%);
+  border: 1px solid rgba(236, 194, 122, 0.38);
+  box-shadow: 0 16px 36px rgba(7, 24, 19, 0.22);
+}
+
+.recovery-card::before {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(246, 216, 155, 0.16);
+  border-radius: 14px;
+  pointer-events: none;
+}
+
+.recovery-card__head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--mist);
+}
+
+.recovery-card__head strong {
+  color: var(--cream-50);
+  font-weight: 600;
+}
+
+.recovery-card__seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  color: var(--gold-300);
+  border: 1px solid rgba(236, 194, 122, 0.4);
+  background: rgba(236, 194, 122, 0.1);
+}
+
+.recovery-card__label {
+  position: relative;
+  margin: 18px 0 8px;
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  color: var(--gold-300);
+  text-transform: uppercase;
+}
+
+.recovery-card__code {
+  position: relative;
+  display: block;
+  padding: 4px 0 2px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: clamp(20px, 5.7vw, 31px);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.1em;
+  color: var(--gold-200);
+  text-shadow: 0 0 22px rgba(246, 216, 155, 0.24);
+  user-select: all;
+  word-break: break-word;
+}
+
+.recovery-card__actions {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+.recovery-card__copy {
+  color: var(--cream-100) !important;
+  border-color: rgba(246, 216, 155, 0.34) !important;
+  background: rgba(246, 216, 155, 0.07) !important;
+}
+
+.recovery-card__copy:hover:not(:disabled) {
+  background: rgba(246, 216, 155, 0.15) !important;
+  border-color: rgba(246, 216, 155, 0.56) !important;
+}
+
+.recovery-points {
+  list-style: none;
+  margin: 18px 0 4px;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.recovery-points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  color: var(--text-on-light-soft, #445a4e);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.recovery-points li svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  color: var(--gold-700);
+}
+
+.recovery-actions {
+  margin-top: 20px;
+}
+
+.recovery-actions .btn {
+  width: 100%;
+}
+
+.recovery-footnote {
+  margin: 12px 0 0;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-on-light-muted, #6b7c70);
+  line-height: 1.7;
+}
+
+.recovery-footnote__link {
+  margin-left: 4px;
+  color: var(--pine-700);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 12px;
+}
+
+/* Account settings: identity code card */
+.account-code {
+  margin: 0 0 20px;
+  padding: 16px 18px;
+  border: 1px solid var(--paper-line, rgba(24, 52, 42, 0.13));
+  border-radius: 16px;
+  background:
+    radial-gradient(110% 140% at 100% 0%, rgba(223, 174, 92, 0.13), transparent 62%),
+    rgba(255, 255, 255, 0.56);
+}
+
+.account-code__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.account-code__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--text-on-light-soft, #445a4e);
+}
+
+.account-code__title svg {
+  color: var(--gold-700);
+}
+
+.account-code__copy {
+  border: 0;
+  background: none;
+  padding: 4px 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--pine-700);
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.account-code__copy:hover {
+  background: rgba(24, 52, 42, 0.06);
+}
+
+.account-code__value {
+  display: block;
+  padding: 9px 12px;
+  border-radius: 10px;
+  text-align: center;
+  background: #0b211b;
+  color: var(--gold-200);
+  border: 1px solid rgba(236, 194, 122, 0.35);
+  font-family: var(--font-mono);
+  font-size: clamp(17px, 4.8vw, 22px);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  user-select: all;
+  word-break: break-word;
+}
+
+.account-code__hint {
+  margin: 8px 0 0;
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--text-on-light-muted, #6b7c70);
+}
+
+@media (max-width: 480px) {
+  .recovery-card {
+    padding: 18px 14px 14px;
+  }
+
+  .recovery-card__code {
+    font-size: clamp(19px, 7vw, 26px);
+    letter-spacing: 0.06em;
+  }
+
+  .recovery-points li {
+    font-size: 12.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .recovery-card,
+  .account-code {
+    transition: none;
+  }
+}

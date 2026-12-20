@@ -1,0 +1,137 @@
+/* ==================================================================
+   404 — lost in the pines
+   ================================================================== */
+
+.notfound-page {
+  min-height: 100dvh;
+}
+
+.notfound-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: clamp(28px, 6vh, 66px) 0;
+}
+
+.notfound {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 11px;
+  text-align: center;
+}
+
+.notfound__art {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, 360px);
+  height: clamp(146px, 30vw, 198px);
+  margin-bottom: 2px;
+}
+
+.notfound__glow {
+  position: absolute;
+  width: 250px;
+  height: 250px;
+  max-width: 80vw;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(236, 194, 122, 0.2), transparent 66%);
+  pointer-events: none;
+}
+
+.notfound__code {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: clamp(92px, 24vw, 150px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  color: transparent;
+  background: linear-gradient(180deg, rgba(246, 216, 155, 0.9), rgba(223, 174, 92, 0.28));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-stroke: 1px rgba(246, 216, 155, 0.55);
+  text-shadow: 0 0 60px rgba(236, 194, 122, 0.2);
+}
+
+.notfound__orn {
+  position: absolute;
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.36));
+  animation: gentle-bob 5.2s ease-in-out infinite alternate;
+}
+
+.notfound__orn--a {
+  top: 4%;
+  left: 12%;
+}
+
+.notfound__orn--b {
+  top: 14%;
+  right: 10%;
+  animation-delay: -1.8s;
+}
+
+.notfound__orn--c {
+  right: 22%;
+  bottom: 2%;
+  animation-delay: -3.1s;
+}
+
+.notfound__title {
+  max-width: 560px;
+  font-family: var(--font-display);
+  font-size: clamp(24px, 5.2vw, 36px);
+  font-weight: 600;
+  line-height: 1.38;
+  letter-spacing: 0.015em;
+  color: var(--cream-50);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.notfound__text {
+  max-width: 430px;
+  font-size: 13.5px;
+  line-height: 1.9;
+  color: var(--mist);
+}
+
+.notfound__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 300px;
+  margin-top: 8px;
+}
+
+.notfound__actions .btn {
+  width: 100%;
+}
+
+.notfound__rule {
+  width: min(100%, 240px);
+  margin-top: 12px;
+}
+
+.notfound__small {
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--mist-dim);
+}
+
+@media (min-width: 520px) {
+  .notfound__actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: none;
+    width: auto;
+  }
+
+  .notfound__actions .btn {
+    width: auto;
+  }
+}

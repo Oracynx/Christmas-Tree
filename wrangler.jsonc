@@ -1,0 +1,55 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+
+  // Cloudflare Workers + D1 deployment of Christmas Tree.
+  // GitHub → Cloudflare Workers Builds → connect this repository, then set the
+  // ADMIN_PASSWORD secret. See docs/CF_WORKER.md for the copy-paste steps.
+  //
+  // The Worker name must match the Worker/project name in the Cloudflare
+  // dashboard (or change both this value and the dashboard project name).
+  "name": "christmas-tree",
+  "main": "apps/worker/src/index.ts",
+  // Current date at the time this version was prepared (see docs/CF_WORKER.md).
+  "compatibility_date": "2026-12-15",
+
+  // The same built SPA as the Node server. The Worker runs first for every
+  // request so it can serve /api/*, inject per-route <title>/OG tags for
+  // /t/<code>, and add CSP/security headers to static responses.
+  "assets": {
+    "directory": "./apps/web/dist",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "not_found_handling": "single-page-application"
+  },
+
+  // D1 binding used by the Worker (`env.DB`). No database_id is required:
+  // Wrangler's automatic provisioning creates the `christmas-tree` database
+  // on first deploy and keeps it linked on later deploys. If you prefer to
+  // create the database manually (or provisioning is unavailable on your
+  // account), run `npx wrangler d1 create christmas-tree` and add the returned
+  // UUID as `"database_id": "<uuid>"` below.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "christmas-tree"
+    }
+  ],
+
+  // Runtime variables. Keep secrets (ADMIN_PASSWORD) out of this file: add it
+  // in the Cloudflare dashboard under Settings → Variables and Secrets, or via
+  // `npx wrangler secret put ADMIN_PASSWORD` for local CLI deploys.
+  // `keep_vars: true` keeps dashboard-managed variables such as PUBLIC_BASE_URL
+  // across deploys.
+  "keep_vars": true,
+  "vars": {
+    "ADMIN_USERNAME": "admin",
+    // Optional Microsoft Clarity project id (not a secret). Set it here or in the
+    // dashboard to enable analytics; empty disables the Clarity loader entirely.
+    // Cloudflare Workers: /admin is never recorded; sensitive modals are masked.
+    "CLARITY_PROJECT_ID": ""
+  },
+
+  "observability": {
+    "enabled": true
+  }
+}
